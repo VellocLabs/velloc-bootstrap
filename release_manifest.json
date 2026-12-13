@@ -1,36 +1,36 @@
 {
-  "tag": "velloc-v1.155.2.39",
-  "created_utc": "2026-12-11T23:31:14Z",
+  "tag": "velloc-v1.155.2.40",
+  "created_utc": "2026-12-13T08:37:19Z",
   "versions": {
     "custom_browser_major": 1,
     "chrome_major": 155,
     "interface_version": 2,
-    "custom_browser_patch": 39
+    "custom_browser_patch": 40
   },
   "repos": [
     {
       "name": "root",
       "path": ".",
-      "tag": "velloc-v1.155.2.39",
-      "head": "e53860c3954c583bc88a4202ef4d3da0d3830d23"
+      "tag": "velloc-v1.155.2.40",
+      "head": "21b88217f7346dcc70f0a1a92cbafbb76559afcf"
     },
     {
       "name": "src",
       "path": "src",
-      "tag": "velloc-v1.155.2.39",
+      "tag": "velloc-v1.155.2.40",
       "head": "daed4959745c7a16b0d3e9594a7db67cd86d1691"
     },
     {
       "name": "custom_browser",
       "path": "src\\custom_browser",
-      "tag": "velloc-v1.155.2.39",
-      "head": "697f4c1e22eda57a748838a1f33580f18327b144"
+      "tag": "velloc-v1.155.2.40",
+      "head": "c8906daa596d81bec2b3481e12673d6ea895235d"
     },
     {
       "name": "nexus_web",
       "path": "nexus_web",
-      "tag": "velloc-v1.155.2.39",
-      "head": "affd974c81cb816fd852dd0281955508a03d11dd"
+      "tag": "velloc-v1.155.2.40",
+      "head": "d09e7d41f3a7a999fce0bffd1a77ec66f9aaebf5"
     }
   ]
 }
