@@ -10,14 +10,13 @@ model providers, local models, and self-hosted endpoints.
 [All releases](https://github.com/VellocLabs/velloc-bootstrap/releases/latest)
 
 This repository is the entry point: it publishes the releases and holds the
-workspace for building the client. Pick the path that fits what you want to do:
+scripts VellocLabs builds the client with. Pick the path that fits what you want to do:
 
 | I want to… | Go to |
 |---|---|
 | **Use Velloc** | [Quick start](#quick-start) — install, add a key, start a session |
 | **Change the agent: loop, tools, prompts, UI** | [Develop the runtime](#develop-the-runtime) — no C++ build needed |
 | **Write a plugin or mod** | [Write a mod](#write-a-mod), with [Nebius as a sample](#sample-mod-nebius) |
-| **Change the desktop client itself (C++)** | [velloc-core → Build the client](https://github.com/VellocLabs/velloc-core#build-the-velloc-client) |
 
 ## Repositories
 
@@ -25,7 +24,7 @@ workspace for building the client. Pick the path that fits what you want to do:
 |---|---|
 | [velloc-bootstrap](https://github.com/VellocLabs/velloc-bootstrap) | This repository. Releases (installer, update feed) and the workspace scripts that check out and build the client. |
 | [velloc-runtime](https://github.com/VellocLabs/velloc-runtime) | **The agent.** TypeScript / React: the turn loop, tools as the model sees them, permissions, sessions, memory, skills, plugins, MCP and the whole UI. |
-| [velloc-core](https://github.com/VellocLabs/velloc-core) | The client's own C++: the bridge, file / shell / browser capabilities, LLM transport, the installer. Lives at `src/custom_browser/` in a Chromium checkout. |
+| velloc-core (not public) | The client's own C++: the bridge, file / shell / browser capabilities, LLM transport, the installer. |
 | [velloc-chromium](https://github.com/VellocLabs/velloc-chromium) | The Chromium fork the client is built on (branch `custom/main`). Upstream code, kept close to Chromium. |
 | [plugins-marketplace](https://github.com/claude-code-mods/plugins-marketplace) | The built-in marketplace: the plugins and mods every Velloc installs on its own, served from `plugins.velloc.app`. |
 | [Nebius-Mod](https://github.com/VellocLabs/Nebius-Mod) | Nebius Token Factory models, cloud sandboxes, a SafeCode session type and web search, as one mod. |
@@ -96,16 +95,12 @@ model provider, MCP servers, session types, panes, status lines and commands.
   sample: a provider, an MCP server, a session type and UI panes — see
   [Sample mod: Nebius](#sample-mod-nebius).
 
-## Build the client
+## The client
 
-Needed only to change the native side — file / shell / browser capabilities,
-LLM transport, the bridge, the installer. It is a Chromium build: Windows,
-100 GB+ of disk, hours for the first build, minutes after that.
-
-The full guide lives with the code it builds:
-**[velloc-core → Build the Velloc client](https://github.com/VellocLabs/velloc-core#build-the-velloc-client)**.
-This repository provides the scripts it uses (`bootstrap.sh`, `build.sh`,
-`args/`).
+The client's own C++ (`velloc-core`) is not public, so the client cannot be
+built from these repositories. Changing the agent does not need it: install a
+[released client](https://github.com/VellocLabs/velloc-bootstrap/releases/latest)
+and [develop the runtime](#develop-the-runtime) against it.
 
 ## How it fits together
 
