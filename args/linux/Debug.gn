@@ -1,0 +1,27 @@
+# Linux x64 development build: debug, component. Output: src/out/LinuxDebug.
+# Pin to Siso (see args/Debug.gn for why).
+use_siso = true
+is_debug = true
+is_component_build = true
+target_os = "linux"
+target_cpu = "x64"
+
+# Line tables only: full symbols need far more memory at link time.
+symbol_level = 1
+v8_symbol_level = 0
+blink_symbol_level = 0
+chrome_pgo_phase = 0
+is_official_build = false
+is_chrome_branded = false
+
+# Names the theme and override directories, which are lower case on disk.
+branding_path_component = "velloc"
+enable_custom_browser = true
+
+# custom_browser (Velloc): browser executable base name.
+custom_browser_exe_name = "velloc"
+
+# Never apply testing/variations/fieldtrial_testing_config.json: it turns on
+# Chromium's experimental features on every launch of a non-Google-branded
+# build. custom_browser static_asserts this.
+disable_fieldtrial_testing_config = true

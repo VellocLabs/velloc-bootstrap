@@ -1,0 +1,43 @@
+# Linux x64 release build: official-style, one binary. Output:
+# src/out/LinuxRelease. The package is //custom_browser/installer/linux:deb.
+# The build date and the copyright year come from build/util/LASTCHANGE. In a
+# checkout without upstream history, write it first, from src:
+#   python3 build/util/lastchange.py --filter= -o build/util/LASTCHANGE
+# Pin to Siso (see args/Debug.gn for why).
+use_siso = true
+is_debug = false
+is_official_build = true
+is_component_build = false
+target_os = "linux"
+target_cpu = "x64"
+
+symbol_level = 0
+v8_symbol_level = 0
+blink_symbol_level = 0
+chrome_pgo_phase = 0
+is_chrome_branded = false
+
+# As in the Windows release: link-time optimization, no control-flow checks.
+# An official Linux build would turn the latter on.
+use_thin_lto = true
+is_cfi = false
+
+# Static analysis only; codegen is unaffected.
+clang_use_unsafe_buffers_plugin = false
+treat_warnings_as_errors = false
+
+# Media, as in the Windows release.
+ffmpeg_branding = "Chrome"
+proprietary_codecs = true
+
+# Names the theme and override directories, which are lower case on disk.
+branding_path_component = "velloc"
+enable_custom_browser = true
+
+# custom_browser (Velloc): browser executable base name.
+custom_browser_exe_name = "velloc"
+
+# Never apply testing/variations/fieldtrial_testing_config.json: it turns on
+# Chromium's experimental features on every launch of a non-Google-branded
+# build. custom_browser static_asserts this.
+disable_fieldtrial_testing_config = true
